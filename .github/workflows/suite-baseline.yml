@@ -1,7 +1,7 @@
 name: Suite after (temporary)
 on:
   push:
-    branches: [test/suite-after-3]
+    branches: [test/suite-after-4]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,6 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 20
       matrix:
         include:
           - { run: 1, os: ubuntu-24.04, shard: 1, shards: 8, e2e: all, skip: "" }
