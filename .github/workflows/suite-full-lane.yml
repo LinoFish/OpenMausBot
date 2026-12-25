@@ -1,0 +1,80 @@
+name: Full lane shards (temporary)
+on:
+  push:
+    branches: [test/suite-full-lane]
+permissions:
+  contents: read
+jobs:
+  vitest:
+    name: vitest (${{ matrix.os }}, ${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"os":"macos-latest","part":"shard 1/5","shard":1,"shards":5,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":true,"workers":1}
+          - {"os":"macos-latest","part":"shard 2/5","shard":2,"shards":5,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":1}
+          - {"os":"macos-latest","part":"shard 3/5","shard":3,"shards":5,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":1}
+          - {"os":"macos-latest","part":"shard 4/5","shard":4,"shards":5,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":1}
+          - {"os":"macos-latest","part":"shard 5/5","shard":5,"shards":5,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":1}
+          - {"os":"windows-latest","part":"shard 1/4","shard":1,"shards":4,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":true,"workers":4}
+          - {"os":"windows-latest","part":"shard 2/4","shard":2,"shards":4,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":4}
+          - {"os":"windows-latest","part":"shard 3/4","shard":3,"shards":4,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":4}
+          - {"os":"windows-latest","part":"shard 4/4","shard":4,"shards":4,"files":"","skip":"src/locales/** scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/store-read-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts scripts/testing/workflow-permissions.test.ts scripts/testing/source-coverage-map.test.ts scripts/testing/dependency-advisories.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts scripts/ci-scope.test.ts scripts/ci-linux-lanes.test.ts scripts/ci-workflow.test.ts scripts/testing/verification-docs.test.ts scripts/testing/no-shell-spawn.test.ts","e2e":"host","node_tests":false,"workers":4}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
+    timeout-minutes: ${{ matrix.os == 'ubuntu-latest' && 25 || matrix.os == 'macos-latest' && 40 || 30 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare Electron test runtime
+        run: node --input-type=commonjs -e "require('electron')"
+      - name: Temp folder on the fast drive
+        if: matrix.os == 'windows-latest'
+        run: |
+          fsutil 8dot3name set $env:RUNNER_TEMP.Substring(0, 2) 0
+          $folder = New-Item -ItemType Directory "$env:RUNNER_TEMP\omb-test-temp"
+          $short = (New-Object -ComObject Scripting.FileSystemObject).GetFolder($folder.FullName).ShortPath
+          if ($short -match '~') { "TEMP=$short", "TMP=$short" >> $env:GITHUB_ENV } else { "::warning::No short name for $folder" }
+      - name: Our live services out of reach, and every name asked for kept
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          hosts=/etc/hosts; [ "$RUNNER_OS" = Windows ] && hosts=/c/Windows/System32/drivers/etc/hosts
+          for name in $LIVE; do echo "127.0.0.1 $name"; done > "$RUNNER_TEMP/out/blocked.txt"
+          if [ "$RUNNER_OS" = Windows ]; then cat "$RUNNER_TEMP/out/blocked.txt" >> "$hosts"; exit 0; fi
+          sudo tee -a "$hosts" < "$RUNNER_TEMP/out/blocked.txt" > /dev/null
+          sudo tcpdump -i any -n -l '(udp and dst port 53) or (dst host 127.0.0.1 and tcp dst port 443 and tcp[tcpflags] & tcp-syn != 0)' > "$RUNNER_TEMP/out/asked.txt" 2> "$RUNNER_TEMP/out/asked.err" &
+          sleep 2; cat "$RUNNER_TEMP/out/asked.err"
+        env:
+          LIVE: >-
+            us.i.posthog.com us-assets.i.posthog.com eu.i.posthog.com mcp.mausbot.com mausbot.com www.mausbot.com mausbot.page upload.mausbot.page
+            openmausbot.com www.openmausbot.com accounts.openmausbot.com cloud.openmausbot.com admin.openmausbot.com device.openmausbot.com
+            relay1.openmausbot.com docs.openmausbot.com openmausbot-composio.milindsoni201.workers.dev
+      - name: Run tests
+        env:
+          OMB_VITEST_RETRY_LOG: ${{ runner.temp }}/vitest-retries.jsonl
+          OMB_VITEST_E2E: ${{ matrix.e2e }}
+          OMB_VITEST_SUBSET: ${{ matrix.files }}
+          OMB_VITEST_SKIP: ${{ matrix.skip }}
+          OMB_VITEST_WORKERS: ${{ matrix.workers }}
+          OMB_TEST_SERVER_BUNDLE: "1"
+        run: pnpm exec vitest run ${{ matrix.files }} --shard=${{ matrix.shard }}/${{ matrix.shards }} --reporter=default --reporter=github-actions --reporter=json "--outputFile.json=${{ runner.temp }}/out/vitest.json"
+      - name: Report flaky tests that needed a retry
+        if: ${{ !cancelled() }}
+        env:
+          OMB_VITEST_RETRY_LOG: ${{ runner.temp }}/vitest-retries.jsonl
+        run: node scripts/testing/ci-retry-summary.mjs
+      - name: Broker and Electron unit tests
+        if: matrix.node_tests
+        timeout-minutes: 5
+        run: pnpm broker:test && pnpm test:electron
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ matrix.os == 'windows-latest' && 'w' || 'm' }}1-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          retention-days: 7
